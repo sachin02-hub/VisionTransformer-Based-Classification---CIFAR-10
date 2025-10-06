@@ -9,15 +9,15 @@ Instead of convolutions, it learns global image relationships through self-atten
 
 This notebook provides a fully self-contained implementation including:
 
-Patch embedding from images
+- Patch embedding from images
 
-Transformer encoder (multi-head self-attention + MLP)
+- Transformer encoder (multi-head self-attention + MLP)
 
-Stochastic depth and residual connections
+- Stochastic depth and residual connections
 
-Warmup cosine learning rate scheduling
+- Warmup cosine learning rate scheduling
 
-Mixed-precision training with torch.amp
+- Mixed-precision training with torch.amp
 
 This notebook provides a minimal yet complete implementation of ViT without relying on external model libraries such as timm.
 
@@ -63,35 +63,35 @@ The ViT model defined here consists of:
 
 ### Core Components
 
-PatchEmbed: Converts 32×32 RGB images into 4×4 non-overlapping patches and projects them into an embedding space.
+- PatchEmbed: Converts 32×32 RGB images into 4×4 non-overlapping patches and projects them into an embedding space.
 
-Attention: Implements multi-head self-attention from scratch.
+- Attention: Implements multi-head self-attention from scratch.
 
-MLP: Feed-forward projection layer using GELU activation.
+- MLP: Feed-forward projection layer using GELU activation.
 
-Stochastic Depth: Adds regularization for deep ViT blocks.
+- Stochastic Depth: Adds regularization for deep ViT blocks.
 
-Block: One Transformer encoder block (Attention + MLP + LayerNorm).
+- Block: One Transformer encoder block (Attention + MLP + LayerNorm).
 
-VisionTransformer: Combines all components with positional encoding and classification head.
+- VisionTransformer: Combines all components with positional encoding and classification head.
 
 ### Training Strategy
 
-Optimizer: AdamW (lr=3e-4, weight_decay=0.05)
+- Optimizer: AdamW (lr=3e-4, weight_decay=0.05)
 
-Learning Rate Scheduler: Custom WarmupCosineLR
+- Learning Rate Scheduler: Custom WarmupCosineLR
 
-Loss: CrossEntropy with label smoothing
+- Loss: CrossEntropy with label smoothing
 
-Batch Size: 128
+- Batch Size: 128
 
-Early Stopping: 10 epochs patience
+- Early Stopping: 10 epochs patience
 
 ### Data Augmentation
 
-AutoAugment (CIFAR10 Policy)
+- AutoAugment (CIFAR10 Policy)
 
-Random cropping, horizontal flips, and normalization
+- Random cropping, horizontal flips, and normalization
 
 ## Results
 
