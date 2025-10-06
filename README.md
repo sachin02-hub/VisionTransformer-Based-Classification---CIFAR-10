@@ -44,6 +44,23 @@ The ViT model defined here consists of:
 
 # ⚙️ Implementation Details
 
+| Parameter           | Value                                             |
+| ------------------- | ------------------------------------------------- |
+| **Dataset**         | CIFAR-10                                          |
+| **Image Size**      | 32×32                                             |
+| **Patch Size**      | 4×4                                               |
+| **Embedding Dim**   | 384                                               |
+| **Depth (Blocks)**  | 12                                                |
+| **Num Heads**       | 6                                                 |
+| **MLP Ratio**       | 4                                                 |
+| **Drop Path Rate**  | 0.1                                               |
+| **Optimizer**       | AdamW (lr = 3e-4, weight decay = 0.05)            |
+| **Scheduler**       | Warmup + Cosine Annealing                         |
+| **Loss Function**   | CrossEntropyLoss (label smoothing = 0.1)          |
+| **Batch Size**      | 128                                               |
+| **Training Epochs** | Up to 1000 (with early stopping, patience = 10)   |
+| **Mixed Precision** | Enabled via `torch.amp.autocast` and `GradScaler` |
+
 ## 1. Core Components
 
 PatchEmbed: Converts 32×32 RGB images into 4×4 non-overlapping patches and projects them into an embedding space.
@@ -76,24 +93,6 @@ AutoAugment (CIFAR10 Policy)
 
 Random cropping, horizontal flips, and normalization
 
-| Parameter           | Value                                             |
-| ------------------- | ------------------------------------------------- |
-| **Dataset**         | CIFAR-10                                          |
-| **Image Size**      | 32×32                                             |
-| **Patch Size**      | 4×4                                               |
-| **Embedding Dim**   | 384                                               |
-| **Depth (Blocks)**  | 12                                                |
-| **Num Heads**       | 6                                                 |
-| **MLP Ratio**       | 4                                                 |
-| **Drop Path Rate**  | 0.1                                               |
-| **Optimizer**       | AdamW (lr = 3e-4, weight decay = 0.05)            |
-| **Scheduler**       | Warmup + Cosine Annealing                         |
-| **Loss Function**   | CrossEntropyLoss (label smoothing = 0.1)          |
-| **Batch Size**      | 128                                               |
-| **Training Epochs** | Up to 1000 (with early stopping, patience = 10)   |
-| **Mixed Precision** | Enabled via `torch.amp.autocast` and `GradScaler` |
-
-
 # 📊 Results
 
 | Metric              | Value                 |
@@ -114,8 +113,7 @@ Early stopping at epoch 96. Best accuracy: 89.05% (epoch 86)
 # Project Structure
 
 ```scss
-q1.ipynb
-│
+├── q1.ipynb
 ├── PatchEmbed()          # Image patch extraction and projection
 ├── Attention()           # Multi-head self-attention
 ├── MLP()                 # Feed-forward block
