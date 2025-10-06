@@ -2,7 +2,7 @@
 
 This repository implements a Vision Transformer (ViT) from scratch using PyTorch and trains it on the CIFAR-10 dataset. The model achieves a classification accuracy of 89.05%, demonstrating the strength of transformer-based architectures even on small-scale image datasets.
 
-# 🧠 Overview
+## Overview
 
 The Vision Transformer (ViT) applies the Transformer architecture — originally designed for NLP — directly to image patches.
 Instead of convolutions, it learns global image relationships through self-attention.
@@ -21,14 +21,14 @@ Mixed-precision training with torch.amp
 
 This notebook provides a minimal yet complete implementation of ViT without relying on external model libraries such as timm.
 
-# 📂 File Structure
+## File Structure
 
 ```bash
 ├── q1.ipynb     # Complete implementation and training pipeline
 └── README.md    # Project documentation
 ```
 
-# 🧠 Model Architecture
+## Model Architecture
 
 The ViT model defined here consists of:
 
@@ -42,7 +42,7 @@ The ViT model defined here consists of:
 | **VisionTransformer** | Full model with 12 transformer blocks, CLS token, positional embedding, and classification head. |
 
 
-# ⚙️ Implementation Details
+## Implementation Details
 
 | Parameter           | Value                                             |
 | ------------------- | ------------------------------------------------- |
@@ -61,7 +61,7 @@ The ViT model defined here consists of:
 | **Training Epochs** | Up to 1000 (with early stopping, patience = 10)   |
 | **Mixed Precision** | Enabled via `torch.amp.autocast` and `GradScaler` |
 
-## 1. Core Components
+### Core Components
 
 PatchEmbed: Converts 32×32 RGB images into 4×4 non-overlapping patches and projects them into an embedding space.
 
@@ -75,7 +75,7 @@ Block: One Transformer encoder block (Attention + MLP + LayerNorm).
 
 VisionTransformer: Combines all components with positional encoding and classification head.
 
-## 2. Training Strategy
+### Training Strategy
 
 Optimizer: AdamW (lr=3e-4, weight_decay=0.05)
 
@@ -87,13 +87,13 @@ Batch Size: 128
 
 Early Stopping: 10 epochs patience
 
-## 3. Data Augmentation
+### Data Augmentation
 
 AutoAugment (CIFAR10 Policy)
 
 Random cropping, horizontal flips, and normalization
 
-# 📊 Results
+## Results
 
 | Metric              | Value                 |
 | :------------------ | :-------------------- |
@@ -101,7 +101,7 @@ Random cropping, horizontal flips, and normalization
 | Epoch (Early Stop)  | 86                    |
 
 
-# Training Log (Excerpt)
+## Training Log (Excerpt)
 
 ```matlab
 Epoch 80/1000 | Train Acc 87.05% | Test Acc 87.96%
@@ -110,7 +110,7 @@ Epoch 86/1000 | Train Acc 87.92% | Test Acc 89.05%
 Early stopping at epoch 96. Best accuracy: 89.05% (epoch 86)
 ```
 
-# Project Structure
+## Project Structure
 
 ```scss
 ├── q1.ipynb
@@ -124,26 +124,26 @@ Early stopping at epoch 96. Best accuracy: 89.05% (epoch 86)
 └── train()               # Training loop with AMP and early stopping
 ```
 
-# Setup and Usage
+## Setup and Usage
 
-## Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/vit-cifar10.git
 cd vit-cifar10
 ```
 
-## Install dependencies
+### Install dependencies
 
 ```bash
 pip install torch torchvision numpy
 ```
 
-## Run the notebook
+### Run the notebook
 
 Open `q1.ipynb` in Jupyter or VSCode and execute all cells to start training.
 
-# 🧩 Key Takeaways
+## Key Takeaways
 
 Vision Transformers can perform competitively even on small datasets like CIFAR-10.
 
